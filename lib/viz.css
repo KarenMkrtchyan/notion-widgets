@@ -1,0 +1,64 @@
+/* Design rules for every visual. Change these, not per-visual styles.
+   Palette = manim (3Blue1Brown) colours. Math font = KaTeX's Computer Modern (KaTeX_Main / KaTeX_Math). */
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --grey-a: #dddddd;
+  --grey-b: #bbbbbb;
+  --grey-c: #888888;
+  --blue-c: #58c4dd;
+  --blue-e: #1c758a;
+  --teal-c: #5cd0b3;
+  --green-c: #83c167;
+  --yellow-c: #ffff00;
+  --gold-c: #f0ac5f;
+  --red-c: #fc6255;
+  --purple-c: #9a72ac;
+
+  --panel-fill: #0b3442;     /* BLUE_E at ~45% on black, sampled from 3b1b */
+  --bracket-width: 4px;      /* vector/matrix bracket stroke */
+  --bracket-arm: 14px;       /* length of the bracket's top/bottom serifs */
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; background: var(--black); color: var(--white); overflow: hidden;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+
+/* Stage: fixed design size, scaled to the frame width (see stage() in viz.ts). */
+.viz-frame { position: relative; width: 100%; overflow: hidden; background: var(--black); }
+.viz-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-select: none; }
+.viz-stage > * { position: absolute; }
+
+/* Math text. Numbers that change are plain text in these fonts, so they match KaTeX exactly. */
+.m  { font-family: KaTeX_Main, "Times New Roman", serif; line-height: 1; white-space: nowrap; }
+.mi { font-family: KaTeX_Math, "Times New Roman", serif; font-style: italic; line-height: 1; white-space: nowrap; }
+.tex { line-height: 1; white-space: nowrap; }
+.tex .katex { font-size: 1em; }
+
+/* Vector: numbers stacked between [ ] brackets with short serifs, like manim's Matrix. */
+.vec { display: flex; flex-direction: column; align-items: center; }
+.vec::before, .vec::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: var(--bracket-arm);
+  border: var(--bracket-width) solid var(--white);
+}
+.vec::before { left: 0; border-right: none; }
+.vec::after { right: 0; border-left: none; }
+.vec > .m { display: flex; align-items: center; justify-content: center; width: 100%; }
+
+/* Panel: the dark-teal box that holds per-row formulas. */
+.panel { background: var(--panel-fill); border: 1.5px solid var(--blue-c); }
+
+/* Bars: horizontal, translucent fill with a solid edge of the same colour. */
+.bar { border: 1.5px solid; }
+
+/* Number-line control: ticks + red triangle marker. Pointer only, no keyboard. */
+.numberline { cursor: pointer; touch-action: none; }
+.numberline svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.marker {
+  position: absolute; width: 0; height: 0; transform: translateX(-50%);
+  border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 18px solid var(--red-c);
+  cursor: grab;
+}
+.numberline.dragging, .numberline.dragging .marker { cursor: grabbing; }

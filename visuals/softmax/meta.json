@@ -1,0 +1,4 @@
+{
+  "title": "Softmax with temperature",
+  "description": "Drag the red marker to change T and watch the probabilities sharpen or flatten."
+}
