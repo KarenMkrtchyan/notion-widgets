@@ -91,15 +91,16 @@ npm run dev                       # or preview_start "notion-widgets" (port 5174
 
 ## 6. Ship
 
-- Vercel project `notion-widgets` (`prj_ONlBBZfZnyddDWLSzyie5oAdlwF5`), scope `karen-51cc`
-  (`team_NQogtyZVaMnOx0RtpWJMbv2w`). Deploy with `create_deployment` (framework `vite`, build
-  `npm run build`, output `dist`, target `production`). Files unchanged since the last deploy can be
-  referenced by `{file, sha, size}` (sha1 of the file) instead of inlined. If it returns 403, call
-  `authorize_team_access` and give Karen the link (it expires in 10 minutes).
+- Repo: public `github.com/KarenMkrtchyan/notion-widgets`, branch `main`. Vercel project
+  `notion-widgets` (`prj_ONlBBZfZnyddDWLSzyie5oAdlwF5`, scope `karen-51cc`,
+  `team_NQogtyZVaMnOx0RtpWJMbv2w`) builds from that repo: **pushing to `main` deploys production**.
+  Commit and push only when Karen asks; a push is a deploy.
+- Fallback if the Git link is broken: `create_deployment` (framework `vite`, build `npm run build`,
+  output `dist`, target `production`). Unchanged files can be referenced by `{file, sha, size}` (sha1).
+  If it returns 403, call `authorize_team_access` and give Karen the link (it expires in 10 minutes).
 - **Public URL: `https://notion-widgets-seven-xi.vercel.app/<slug>/`.** The `*-karen-51cc.vercel.app`
   aliases are behind Vercel login, so never embed those.
 - Confirm live with `curl` (the bundle hash matches the local build). The browser pane can't open vercel.app.
 - Embed with `notion-update-page` → `insert_content` of
   `<embed source="https://notion-widgets-seven-xi.vercel.app/<slug>/"></embed>` next to (not
   replacing) the image it upgrades, unless Karen says to replace it.
-- Commit only when asked.

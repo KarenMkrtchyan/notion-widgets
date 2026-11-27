@@ -22,6 +22,7 @@ npm run build      # type-check + build to dist/
 ```
 
 Live at **https://notion-widgets-seven-xi.vercel.app/** (Vercel project `notion-widgets`, scope `karen-51cc`).
+Vercel builds from this repo: every push to `main` deploys production.
 Embed in Notion with `/embed` → `https://notion-widgets-seven-xi.vercel.app/<slug>/`.
 
 `MANIM_WEB_ISSUES.md` records problems found in manim-web before we dropped it (Nov 2026), in case
