@@ -34,6 +34,9 @@ picture. Example: the Transformer page's cores are embedding (words → vectors)
 - Default is a **static** scene showing the exact math: vectors with numbers, the formula, the result.
 - Add **one** control only when the formula has a free parameter whose effect is the point (softmax's T),
   so you see change in input vs change in output. The control is `numberLine` (red triangle on ticks).
+  Its affordance is built in, so don't add labels like "drag me": the marker **wiggles with faint ‹ ›
+  chevrons every few seconds until it is first moved**, then never again, and it **grows 1.3× on
+  hover**. It respects `prefers-reduced-motion`.
 - **No keyboard interactions.** No buttons, presets, legends, captions or "try it" text unless asked.
 
 ## 3. Design rules (follow exactly)
@@ -65,7 +68,7 @@ inside a panel 22. Use `fmtSigned` for signed entries (true minus sign `−`), `
 | `arrow(x1, y1, x2, y2)` | grey arrow with filled head |
 | `panel({x, y, w, h})` | dark-teal box holding per-row formulas |
 | `bars({x, ys, height, maxWidth, colors})` | horizontal bars; value 1 = maxWidth |
-| `numberLine({x0, x1, y, min, max, tick, value, floor, onChange})` | the one control type |
+| `numberLine({x0, x1, y, min, max, tick, value, floor, onChange})` | the one control type (idle wiggle + hover zoom built in) |
 
 When a new visual needs something missing (matrix, axes, dot product, heatmap...), write it as a
 primitive with the same conventions: centre-anchored, stage px, `.set()` for anything that changes.

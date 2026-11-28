@@ -168,18 +168,25 @@ export function numberLine(parent: HTMLElement, o: {
   el.append(svg);
   const marker = div(el, "marker");
   marker.style.top = "8px";
+  // Affordance (see viz.css): wiggle with faint chevrons until first moved; grow on hover.
+  const hint = div(el, "wiggle-hint", "‹›");
+  hint.style.top = "2px";
+  el.classList.add("idle");
 
   const toX = (v: number) => ((v - o.min) / (o.max - o.min)) * len;
   const set = (v: number) => {
     v = Math.min(o.max, Math.max(o.floor ?? o.min, v));
-    marker.style.left = `${toX(v)}px`;
+    marker.style.left = hint.style.left = `${toX(v)}px`;
     o.onChange(v, o.x0 + toX(v));
   };
   const fromEvent = (e: PointerEvent) => {
     const r = el.getBoundingClientRect();
     return o.min + ((e.clientX - r.left) / r.width) * (o.max - o.min);
   };
-  el.addEventListener("pointerdown", (e) => { el.setPointerCapture(e.pointerId); el.classList.add("dragging"); set(fromEvent(e)); });
+  el.addEventListener("pointerdown", (e) => {
+    el.classList.remove("idle");
+    el.setPointerCapture(e.pointerId); el.classList.add("dragging"); set(fromEvent(e));
+  });
   el.addEventListener("pointermove", (e) => { if (el.hasPointerCapture(e.pointerId)) set(fromEvent(e)); });
   el.addEventListener("pointerup", () => el.classList.remove("dragging"));
   set(o.value);

@@ -57,8 +57,33 @@ html, body {
 .numberline { cursor: pointer; touch-action: none; }
 .numberline svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .marker {
-  position: absolute; width: 0; height: 0; transform: translateX(-50%);
+  --zoom: 1;
+  position: absolute; width: 0; height: 0;
+  transform: translateX(-50%) scale(var(--zoom)); transform-origin: 50% 100%; /* grows from its tip */
+  transition: transform 120ms ease-out;
   border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 18px solid var(--red-c);
   cursor: grab;
 }
 .numberline.dragging, .numberline.dragging .marker { cursor: grabbing; }
+
+/* Affordance: the marker grows on hover... */
+.numberline:hover .marker { --zoom: 1.3; }
+
+/* ...and wiggles (with faint chevrons) every few seconds until it is first moved.
+   numberLine() removes .idle on the first pointerdown, so it never comes back. */
+@keyframes viz-wiggle {
+  0%, 70%, 100% { transform: translateX(-50%) scale(var(--zoom)); }
+  78% { transform: translateX(calc(-50% - 9px)) scale(var(--zoom)); }
+  86% { transform: translateX(calc(-50% + 9px)) scale(var(--zoom)); }
+  92% { transform: translateX(-50%) scale(var(--zoom)); }
+}
+@keyframes viz-hint { 0%, 70%, 100% { opacity: 0; } 80%, 90% { opacity: 0.8; } }
+.numberline.idle .marker { animation: viz-wiggle 2.6s ease-in-out infinite; }
+.wiggle-hint {
+  position: absolute; transform: translateX(-50%); pointer-events: none; opacity: 0;
+  color: var(--grey-b); font: 18px KaTeX_Main, serif; white-space: nowrap; letter-spacing: 22px;
+}
+.numberline.idle .wiggle-hint { animation: viz-hint 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .numberline.idle .marker, .numberline.idle .wiggle-hint { animation: none; }
+}
